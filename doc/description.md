@@ -20,4 +20,4 @@ Gestionnaire de mangas permettant à l'utilisateur de trier les oeuvres déjà v
 - permettre à l'utilisateur de créer des nouvelles listes personnalisées et de modifier facilement l'ordre dans les listes
 - création du login
 - afficher top 5 favoris de l'utilisateur s'il en a un
-- récupération des mnagas via une api (si assez de temps)
+- récupération des mangas via une api (si assez de temps)
