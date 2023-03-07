@@ -9,9 +9,9 @@ Gestionnaire de mangas permettant à l'utilisateur de trier les oeuvres déjà v
 
 ## Objectifs
 
+- affichage des mangas
 - création d'une base de données
 - ajout des mangas à la dure
-- affichage des mangas
 - création du profil utilisateur
 - création des listes "à regarder" et "déjà vu"
 - ajout fonctionnalités sur les mangas pour ajouter à la liste "à regarder" ou "déjà vu"
