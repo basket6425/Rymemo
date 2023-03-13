@@ -1,0 +1,71 @@
+CREATE TABLE IF NOT EXISTS Users (
+	id INT NOT NULL AUTO_INCREMENT,
+	login VARCHAR(50) NOT NULL UNIQUE,
+	password VARCHAR(255) NOT NULL, 
+	avatar BLOB,
+	PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS Anime (
+	id INT NOT NULL AUTO_INCREMENT,
+	name VARCHAR(255) NOT NULL,
+	synopsis VARCHAR(1024) NOT NULL,
+	releaseDate DATE NOT NULL,
+	user_score DOUBLE NOT NULL,
+	studio VARCHAR(255),
+	genre VARCHAR(50),
+	length INT,
+	status INT NOT NULL,
+	cover BLOB,
+	PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS Manga (
+	id INT NOT NULL AUTO_INCREMENT,
+	name VARCHAR(255) NOT NULL,
+	synopsis VARCHAR(1024) NOT NULL,
+	releaseDate DATE NOT NULL,
+	score DOUBLE NOT NULL,
+	author VARCHAR(255),
+	genre VARCHAR(50),
+	length INT,
+	status INT NOT NULL,
+	cover BLOB,
+	PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS AnimeList (
+	anime_id INT NOT NULL,
+	user_score DOUBLE NOT NULL,
+	status VARCHAR(3) NOT NULL, -- AWA : Anime Watching
+	owner_id INT NOT NULL,
+	FOREIGN KEY (anime_id) 
+	REFERENCES Anime(id)
+		ON UPDATE CASCADE
+		ON DELETE RESTRICT,
+	FOREIGN KEY (owner_id) 
+	REFERENCES Users(id)
+		ON UPDATE CASCADE
+		ON DELETE RESTRICT
+);
+
+CREATE TABLE IF NOT EXISTS MangaList (
+	manga_id INT NOT NULL,
+	user_score DOUBLE NOT NULL,
+	status VARCHAR(3) NOT NULL, -- MRE : Manga Reading
+	owner_id INT NOT NULL,
+	FOREIGN KEY (manga_id) 
+	REFERENCES Manga(id)
+		ON UPDATE CASCADE
+		ON DELETE RESTRICT,
+	FOREIGN KEY (owner_id) 
+	REFERENCES Users(id)
+		ON UPDATE CASCADE
+		ON DELETE RESTRICT
+);
+
+
+
+
+
+

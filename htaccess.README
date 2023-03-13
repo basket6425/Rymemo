@@ -1,0 +1,59 @@
+Explication du fichier .htaccess
+
+Toutes les URLs doivent être gérées par le même script, par exemple
+http://localhost/mvc/task et http://localhost/mvc/task/add doivent
+les deux aboutir au script PHP index.php et il devra les
+interpréter comme une route locale (respectivement mvc/task
+et mvc/task/add dans l'exemple).
+
+Pour ce faire, on dépose un fichier .htaccess à la racine du projet
+et qui concentre l'ensemble des URLs sur ce script, en utilisant
+les règles de réécriture (RewriteEngine) d'Apache2.
+
+   RewriteEngine on
+   RewriteCond %{REQUEST_FILENAME} !-f
+   RewriteCond %{REQUEST_FILENAME} !-d
+   RewriteRule ^ index.php [L]
+
+(alternative:
+   RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+ pour que le paramètre url contienne la véritable URL, plutôt que
+ de parser REQUEST_URI dans index.php
+
+ La forme alternative consiste à capturer le contenu de l'URL
+ local dans un paramètre positionnel $1 et de le mettre comme
+ paramètre additionnel dans l'URL (car QSA (*)).
+
+  Attention: il devient alors impossible pour le développeur
+  utilisant le framework d'utiliser un paramètre d'URL dont le
+  nom est identique à celui utilisé par le framework (s'applique
+  à toute méthode GET, y compris dans des formulaires). C'est
+  pour cela que cette forme alternative n'est pas encouragée.
+)
+
+Les lignes
+   RewriteCond %{REQUEST_FILENAME} !-f
+   RewriteCond %{REQUEST_FILENAME} !-d
+
+signifient que si un script *existe* en fait avec l'URL considérée, il
+est exécuté.  Pour des raisons de sécurité on peut avoir envie de
+commenter ces lignes.
+
+La ligne RewriteRule remplace le début de la ligne par index.php: le
+reste de la ligne n'est pas modifié (donc ^$ devient index.php
+et ^/toto$ devient index.php/toto)
+
+L signifie que si la règle est exécutée, c'est la dernière.
+
+Voir aussi
+   https://httpd.apache.org/docs/current/howto/htaccess.html
+   https://mediatemple.net/community/products/dv/204643270/using-htaccess-rewrite-rules
+   http://www.htaccess-guide.com/
+
+Version utilisée dans notre framework (sans ?):
+   http://blogs.shephertz.com/2014/05/21/how-to-implement-url-routing-in-php/
+
+(*) Le QSA permet de combiner, si nécessaire, les paramètres GET passés
+initialement dans l'URL à ceux éventuellement utilisés pour passer l'URL
+original. Dans la forme alternative, il faut l'utiliser. Il ne sert
+à rien sinon.
