@@ -1,0 +1,66 @@
+@startuml
+
+class Model {
+    +__get($attribute)
+    +__set($attribute)
+    +createTable()
+}
+
+class User extends Model {
+ - id 
+ # login 
+ # password 
+ # avatar 
+ +createTable()
+}
+
+class Anime extends Model {
+    - id 
+    # name 
+    # synposis 
+    # releaseDate 
+    # user_score 
+    # studio 
+    # genre 
+    # length 
+    # status 
+    # cover 
+    +createTable()
+}
+
+class Manga extends Model {
+    - id 
+    # name 
+    # synposis 
+    # releaseDate 
+    # user_score 
+    # author 
+    # genre 
+    # length 
+    # status 
+    # cover 
+    +createTable()
+}
+
+class AnimeList extends Model {
+    - anime_id 
+    # user_score 
+    # status
+    # owner_id
+    +createTable()
+}
+
+class MangaList extends Model {
+    - manga_id 
+    # user_score 
+    # status
+    # owner_id
+    +createTable()
+}
+
+AnimeList *-- User : references
+MangaList *-- User : references
+
+
+
+@enduml

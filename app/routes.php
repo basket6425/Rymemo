@@ -5,7 +5,10 @@ $router->define([
   '' => 'IndexController',
   'index' => 'IndexController',
   'about' => 'AboutController',
-  'tasks' => 'TaskController',  
+  'tasks' => 'TaskController',
+  'task' => 'TaskController@show',
   'add_task' => 'TaskController@showAddView',
-  'parse_add_form' => 'TaskController@parseInput'
+  'parse_add_form' => 'TaskController@parseInput',
+  'update_task' => 'TaskController@update',
+  'parse_update_form' => 'TaskController@parseUpdate'
 ]);

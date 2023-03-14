@@ -1,52 +1,19 @@
 <?php
 
+require "core/database/Model.php";
+
 /**
 * The Task class
 */
-class Task
-{
-    // Attributes
-	private $description;
-
-	private $completed;
-
-	private $deadline;
-
-    // Constructor
-    function __construct($des="", $compl=false, $deadl="")
-    {
-        $this->description = $des;
-        $this->completed = $compl;
-        $this->deadline = $deadl;
-    }
-
-    // Getters and Setters
-	public function getDescription()
-	{
-		return $this->description;
-	}
-
-    public function setDescription($value)
-    {
-        $this->description = $value;
-    }
-
-    public function setDeadline($value)
-    {
-        $this->deadline = $value;
-    }
-
-	public function isComplete()
-	{
-		return $this->completed;
-	}
-
-	public function setCompleted($value){
-		$this->completed = $value;
-	}
-
+class Task extends Model {
+    // Attributes (for magic setters and getters, but not only)
+    protected $id;
+    protected $description;
+    protected $completed;
+    protected $deadline;
 
     // Method useful for the view
+    // (caller now responsible for the row <tr>...</tr> itself)
     public function asHTMLTableRow()
 	{
 	    $str = "";
@@ -54,12 +21,16 @@ class Task
         // initalize $checked as an empty string
 		$checked = "";
 
-		$str .= "<tr>\n";
+        $str .= "<td>";
+        $str .= "<a href=\"task?id=" . urlencode($this->id) . "\">" . htmlentities($this->id) . "</a>";
+        $str .= "</td>";
+
 		$str .= "<td>";
 		if($this->completed == true)
 		{
             $checked = "checked";
 
+                        // better with CSS 
 			$str .= "<strike>" . htmlentities($this->description) . "</strike>";
 		}
 		else
@@ -69,16 +40,21 @@ class Task
 		$str .= "</td>";
 
 		$str .= "<td>"
-			. "<input type=\"checkbox\" disabled=\"disabled\" $checked>"
+			. '<input type="checkbox" disabled="disabled"' . $checked . ">"
 			. "</td>";
 
 		$str .= "<td>";
 		$date = strtotime($this->deadline);
 		$str .= date("j F Y", $date);
 		$str .= "</td>";
-		$str .= "</tr>\n";
 
 		return $str;
 	}
 
+    public function asHTMLTableRowWithEdit()
+    {
+        $str = $this->asHTMLTableRow();
+        $str .= '<td><a href="update_task?id=' . urlencode($this->id) .'">&#9998;</a></td>';
+        return $str;
+    }
 }

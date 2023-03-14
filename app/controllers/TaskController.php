@@ -1,32 +1,94 @@
 <?php
 
+// the logic behind exceptions is that will throw
+// when data is bad, and should have been caught
+// already with HTML5 input constraints
+
 require "app/models/Task.php";
 
 class TaskController
 {
     public function index()
     {
-        // acquire the data
-        $data = require "app/models/data.php";
-        // sort the data and create tasks (an array of tasks)
-        $tasks = $this->create_and_sort_tasks_objects($data['tasks']);
+        $tasks = Task::fetchAll();
 
         return Helper::view("show_tasks",[
-                'tasks' => $tasks,
+                'tasks' => $tasks
             ]);
     }
 
-    private function create_and_sort_tasks_objects($data)
+    public function show()
     {
-        // sort the array before the creation of objects
-        Helper::key_sort($data, "id");
+        if(isset($_GET["id"]) && ctype_digit($_GET["id"]))
+        {
+            $task = Task::fetchId($_GET["id"]);
 
-        // returns an array of Task objects
-        return array_map(function ($row) {
-                            return new Task($row['description'], $row['completed'], $row['deadline']);
-                         },
-                         $data);
+            if($task == null)
+            {
+                // raising an exception maybe not the best solution
+                throw new Exception("TASK NOT FOUND.", 1);
+            }
+        }
+        else {
+            throw new Exception("TASK NOT FOUND.", 1);
+        }
 
+        return Helper::view("show_task",[
+                'currentTask' => $task,
+            ]);
+    }
+
+    public function update()
+    {
+        if(isset($_GET['id']) && ctype_digit($_GET['id']))
+        {
+            $task = Task::fetchId($_GET["id"]);
+
+            if($task == null)
+            {
+                throw new Exception("TASK NOT FOUND.", 1);
+            }
+        }
+        else
+        {
+            throw new Exception("Error retrieving the task. ID is not valid", 1);
+        }
+
+        return Helper::view('update_task',[
+                'currentTask' => $task,
+            ]);
+    }
+
+    public function parseUpdate()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            if(
+                isset($_POST['id']) &&
+                ctype_digit($_POST['id']) &&
+                isset($_POST['description']) &&
+                // isset($_POST['completed']) && // a checkbox is not sent if not checked
+                isset($_POST['deadline'])
+                )
+            {
+               $task = Task::fetchId($_POST["id"]);
+
+               if($task == null)
+               {
+                   throw new Exception("TASK NOT FOUND.", 1);
+               }
+
+               $task->description = $_POST['description'];
+               $task->completed = isset($_POST['completed']) ? 1 : 0;
+               $task->deadline = $_POST['deadline'];
+               $task->update();
+
+                Helper::session('message', 'Updated sucessfully');
+            }
+            else {
+                throw new Exception("Some data are missing...", 1);
+            }
+            Helper::redirect('tasks');
+        }
     }
 
     public function showAddView()
@@ -40,36 +102,22 @@ class TaskController
 
             if(isset($_POST['description']))
             {
-                echo "Parsing the requests\n";
-                Helper::dd($_POST);
-
-                // TO COMPLETE
                 $task = new Task;
-            	$task->setDescription($_POST['description']); // Not escaped yet (right thing to do)
-            	if(isset($_POST['completed']))
-            	{
-            		// echo "======= ";
-            		// echo gettype($_POST['completed']);
-            		// echo " =======";
-
-            		$task->setCompleted(1); //$_POST['completed'];
-            	}
-            	else
-            	{
-            		$task->setCompleted(0);
-            	}
+            	$task->description = $_POST['description']; // Not escaped yet (right thing to do)
+                $task->completed = isset($_POST['completed']) ? 1 : 0;
 
                 if($_POST['deadline'] === "")
                 {
                     // date is not set - setting the current date
-                    $task->setDeadline(date('Y-m-d'));
+                    $task->deadline = date('Y-m-d');
                 }
                 else {
-                    $task->setDeadline($_POST['deadline']);
+                    $task->deadline = $_POST['deadline'];
                 }
 
-                // manque: sauver et informer
-
+                $task->save();
+                Helper::session('message', 'Created successfully');
+                Helper::redirect('tasks'); 
             }
             else
             {

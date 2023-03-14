@@ -6,14 +6,16 @@
 class Helper
 {
 
-    public static function display($data){
+    public static function display($data)
+    {
         echo '<pre>';
         var_dump($data);
         echo '</pre>';
     }
 
     // dd = display & die
-	public static function dd($data){
+	public static function dd($data)
+    {
 		Helper::display($data);
 		die();
 	}
@@ -28,17 +30,15 @@ class Helper
         return require "app/views/{$name}.view.php";
     }
 
+    public static function redirect($path)
+    {
+        $path = App::get('config')['install_prefix'] . '/' . $path;
+        header("Location: /{$path}");
+        exit();
+    }
 
-     /* DESCRIPTION
-      * trie le tableau de tableaux associatifs $a alphanumériquement en fonction
-      * de la valeur de l'élément de clé $k, modifie le tableau $a
-      * (passage par référence).
-      */
-    public static function key_sort(&$a, $k) {
-        $cmp = function($a, $b) use ($k) {
-            return (strcmp($a[$k], $b[$k]));
-        };
-
-        usort($a, $cmp);
-     }
+    public static function session($type, $text)
+    {
+       $_SESSION[$type] = $text;
+    }
 }
