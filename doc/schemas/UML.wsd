@@ -58,9 +58,19 @@ class MangaList extends Model {
     +createTable()
 }
 
+class LoginController {
+    + index() 
+    + auth()
+    + registration() 
+    + parse_registration() 
+    + logout() 
+
+
+}
+
 AnimeList *-- User : references
 MangaList *-- User : references
-
+User *-- LoginController : require once
 
 
 @enduml
