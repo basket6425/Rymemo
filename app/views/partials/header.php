@@ -3,7 +3,7 @@
    <head>
       <title><?= htmlentities($title) ?></title>
       <meta charset="utf-8">
-      <link rel="stylesheet" href="public/css/my_table_style.css">
+      <link rel="stylesheet" href="public/css/styles.css">
    </head>
 
    <body>
