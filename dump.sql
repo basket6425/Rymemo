@@ -1,3 +1,10 @@
+DROP TABLE IF EXISTS AnimeList;
+DROP TABLE IF EXISTS MangaList;
+DROP TABLE IF EXISTS Users;
+DROP TABLE IF EXISTS Anime;
+DROP TABLE IF EXISTS Manga;
+
+
 CREATE TABLE IF NOT EXISTS Users (
 	id INT NOT NULL AUTO_INCREMENT,
 	login VARCHAR(50) NOT NULL UNIQUE,
@@ -16,7 +23,7 @@ CREATE TABLE IF NOT EXISTS Anime (
 	genre VARCHAR(50),
 	length INT,
 	status INT NOT NULL,
-	cover BLOB,
+	cover varchar(255),
 	PRIMARY KEY(id)
 );
 
@@ -30,7 +37,7 @@ CREATE TABLE IF NOT EXISTS Manga (
 	genre VARCHAR(50),
 	length INT,
 	status INT NOT NULL,
-	cover BLOB,
+	cover varchar(255),
 	PRIMARY KEY(id)
 );
 
@@ -66,6 +73,29 @@ CREATE TABLE IF NOT EXISTS MangaList (
 
 
 
+INSERT INTO Anime (name, synopsis, releaseDate, user_score, studio, genre, length, status, cover)
+VALUES ('Attack on Titan', 'After his hometown is destroyed and his mother is killed, young Eren Yeager vows to cleanse the earth of the giant humanoid Titans that have brought humanity to the brink of extinction.', '2013-04-07', 9.0, 'Wit Studio', 'Action', 25, 1, 'https://i.imgur.com/BkynEXy.jpg');
+
+INSERT INTO Anime (name, synopsis, releaseDate, user_score, studio, genre, length, status, cover)
+VALUES ('Nier: Automata', 'Set during a proxy war between alien-created Machines and human-crafted androids. It focuses on the actions of combat android 2B and scanner android 9S as they explore Earth and fight threats.', '2023-01-08', 7.48, 'A-1 Pictures', 'Action', 23, 1, 'https://i.imgur.com/5gFzzO4.jpg');
+
+INSERT INTO Anime (name, synopsis, releaseDate, user_score, studio, genre, length, status, cover)
+VALUES ('Shinsekai Yori', 'In the town of Kamisu 66, 12-year-old Saki Watanabe has just awakened to her psychic powers and is relieved to rejoin her friends at Sage Academy. However, unease looms as Saki begins to question the fate of those unable to awaken to their powers.', '2012-09-29', 8.29, 'A-1 Pictures', 'Drama', 22, 1, 'https://i.imgur.com/66wRhbN.jpg');
+
+INSERT INTO Anime (name, synopsis, releaseDate, user_score, studio, genre, length, status, cover)
+VALUES ('Code Geass', 'In the year 2010, the Holy Empire of Britannia is establishing itself as a dominant military nation, starting with the conquest of Japan. Lelouch Lamperouge finds himself caught in a crossfire and embarks upon a perilous journey as the masked vigilante known as Zero.', '2006-10-06', 8.70, 'Sunrise', 'Action', 24, 1, 'https://i.imgur.com/IewNMML.jpg');
 
 
+
+INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
+VALUES ('My Home Hero', 'Tetsuo Tosu, an ordinary salaryman, discovers his daughter has been physically abused by her boyfriend. After accidentally killing him to protect her daughter, Tetsuo gets embroiled in the criminal world.', '2017-05-29', 7.93, 'Naoki Yamakawa', 'Drama', 22, 1, 'https://i.imgur.com/qJ5I48k.jpg');
+
+INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
+VALUES ('Mashle: Magic and Muscles', 'In a magic-dominated world, young and powerless Mash Burnedead is a threat to the gene pool and must be purged. He spends every day training his body to compete with magic itself.', '2020-01-27', 7.93, 'Hajime Kōmoto', 'Adventure', 22, 1, 'https://i.imgur.com/VMIG6l5.jpg');
+
+INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
+VALUES ('Welcome to Japan, Ms. Elf!', 'Kazuhiro Kitase enters a wondrous world within his dreams and goes on thrilling adventures. One day, he goes on an adventure with an elf girl he became friends with in his dream world.', '2017-05-29', 7.93, 'Makishima Suzuki', 'Adventure', 22, 1, 'https://i.imgur.com/ud01eEc.jpg');
+
+INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
+VALUES ('Air Gear', 'Itsuki Minami is the toughest kid at Higashi Junior High School and lives with the mysterious and sexy Noyamano sisters. The story follows their use of Air Trecks, an in-universe invention derived from inline skates.', '2002-11-06', 7.93, 'Oh! great', 'Action', 37, 1, 'https://i.imgur.com/eSebZGE.jpg');
 
