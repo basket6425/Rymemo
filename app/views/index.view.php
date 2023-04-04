@@ -17,34 +17,37 @@
   
     <nav class="navbar">
       <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Anime</a></li>
-        <li><a href="#">Manga</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">My Profile</a></li>
+      <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/index">Home</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/animes">Anime</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/mangas">Manga</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/blog">Blog</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/about">About</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/user">My Profile</a></li>
       </ul>
     </nav>
     <hr>
     <h2 class="release">New Anime Releases</h2>
     <main>
 
-       <?php foreach ($animes as $anime): ?>
-            <div class="card">
+        <?php foreach ($animes as $anime): ?>
+        <div class="card">
+            <a class ="links" href="anime?id=<?php echo htmlspecialchars($anime->id); ?>">
                 <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
                 <h3><?php echo htmlspecialchars($anime->name); ?></h3>
-            </div>
-        <?php endforeach; ?>
+            </a>
+        </div>
+    <?php endforeach; ?>
     </main>
-
     <hr>
     <h2 class="release">New Manga Releases</h2>
     <?php foreach ($mangas as $manga): ?>
-            <div class="card">
+        <div class="card">
+            <a class ="links" href="manga?id=<?php echo htmlspecialchars($manga->id); ?>">
                 <img src="<?php echo htmlspecialchars($manga->cover); ?>" alt="<?php echo htmlspecialchars($manga->name); ?>">
                 <h3><?php echo htmlspecialchars($manga->name); ?></h3>
-            </div>
-        <?php endforeach; ?>
+            </a>
+        </div>
+    <?php endforeach; ?>
     </div> 
   </body>
 </html>

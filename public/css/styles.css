@@ -23,7 +23,9 @@ body {
   transform: translateX(+18%);
 }
             
-
+.links {
+  text-decoration:none;
+}
 
 
 nav ul {
@@ -47,6 +49,11 @@ nav li {
   height: 300px;
   border-radius: 10px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.card img:hover {
+  filter: brightness(110%);
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.8);
 }
 
 .card h3 {
