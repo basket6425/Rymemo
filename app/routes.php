@@ -6,5 +6,7 @@ $router->define([
   'index' => 'IndexController',
   'about' => 'AboutController',
   'anime' => 'MediaController@showAnime',
+  'animes' => 'MediaController@showAnimes',
   'manga' => 'MediaController@showManga',
+  'mangas' => 'MediaController@showMangas'
 ]);

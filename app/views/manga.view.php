@@ -26,16 +26,21 @@
       </ul>
     </nav>
     <hr>
-        <h1><?php echo htmlspecialchars($manga->name); ?></h1>
-        <div class ="card">
-          <img src="<?php echo htmlspecialchars($manga->cover); ?>" alt="<?php echo htmlspecialchars($manga->name); ?>">
-        </div>
-        <p><?php echo htmlspecialchars($manga->synopsis); ?></p>
-        <p>Release Date: <?php echo htmlspecialchars($manga->releaseDate); ?></p>
-        <p>User Score: <?php echo htmlspecialchars($manga->score); ?></p>
-        <p>Author: <?php echo htmlspecialchars($manga->author); ?></p>
-        <p>Genre: <?php echo htmlspecialchars($manga->genre); ?></p>
-        <p>Length: <?php echo htmlspecialchars($manga->length); ?> episodes</p>
-    </div> 
+    <h1 class="release"><?php echo htmlspecialchars($manga->name); ?></h1>
+    <div class="main-body">
+      <div class="left">
+              <div class ="card">
+                <img src="<?php echo htmlspecialchars($manga->cover); ?>" alt="<?php echo htmlspecialchars($manga->name); ?>">
+              </div>
+      </div>
+      <div class="right">
+          <p class="synopsis"><?php echo htmlspecialchars($manga->synopsis); ?></p>
+          <p>Release Date: <?php echo htmlspecialchars($manga->releaseDate); ?></p>
+              <p>User Score: <?php echo htmlspecialchars($manga->score); ?></p>
+              <p>Author: <?php echo htmlspecialchars($manga->author); ?></p>
+              <p>Genre: <?php echo htmlspecialchars($manga->genre); ?></p>
+      </div>
+    </div>
+    
   </body>
 </html>

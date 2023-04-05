@@ -47,4 +47,32 @@ class MediaController
             ]);    
     }
 
+    public function showAnimes()
+    {
+        $animes = Anime::fetchAll();
+
+            if($animes == null)
+            {
+                throw new Exception("MEDIA NOT FOUND.", 1);
+            }
+
+            return Helper::view("animes",[
+                'animes' => $animes
+            ]); 
+    }
+
+    public function showMangas()
+    {
+        $mangas = Manga::fetchAll();
+
+            if($mangas == null)
+            {
+                throw new Exception("MEDIA NOT FOUND.", 1);
+            }
+
+            return Helper::view("mangas",[
+                'mangas' => $mangas
+            ]); 
+    }
+
 }

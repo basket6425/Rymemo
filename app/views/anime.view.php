@@ -26,16 +26,24 @@
       </ul>
     </nav>
     <hr>
-        <h1><?php echo htmlspecialchars($anime->name); ?></h1>
-        <div class ="card">
-          <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
-        </div>
-        <p><?php echo htmlspecialchars($anime->synopsis); ?></p>
-        <p>Release Date: <?php echo htmlspecialchars($anime->releaseDate); ?></p>
-        <p>User Score: <?php echo htmlspecialchars($anime->user_score); ?></p>
-        <p>Studio: <?php echo htmlspecialchars($anime->studio); ?></p>
-        <p>Genre: <?php echo htmlspecialchars($anime->genre); ?></p>
-        <p>Length: <?php echo htmlspecialchars($anime->length); ?> episodes</p>
+    <h1 class="release"><?php echo htmlspecialchars($anime->name); ?></h1>
+    <div class="main-body">
+      <div class="left">
+              <div class ="card">
+                <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
+              </div>
+      </div>
+      <div class="right">
+          <p class="synopsis"><?php echo htmlspecialchars($anime->synopsis); ?></p>
+          <p>Release Date: <?php echo htmlspecialchars($anime->releaseDate); ?></p>
+              <p>User Score: <?php echo htmlspecialchars($anime->user_score); ?></p>
+              <p>Studio: <?php echo htmlspecialchars($anime->studio); ?></p>
+              <p>Genre: <?php echo htmlspecialchars($anime->genre); ?></p>
+              <p>Length: <?php echo htmlspecialchars($anime->length); ?> episodes</p>
+      </div>
+    </div>
+    
+    
     </div> 
   </body>
 </html>
