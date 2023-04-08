@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS AnimeList;
 DROP TABLE IF EXISTS MangaList;
 DROP TABLE IF EXISTS Users;
+DROP TABLE IF EXISTS Blog;
 DROP TABLE IF EXISTS Anime;
 DROP TABLE IF EXISTS Manga;
 
@@ -9,7 +10,7 @@ CREATE TABLE IF NOT EXISTS Users (
 	id INT NOT NULL AUTO_INCREMENT,
 	login VARCHAR(50) NOT NULL UNIQUE,
 	password VARCHAR(255) NOT NULL, 
-	avatar BLOB,
+	avatar VARCHAR(255),
 	PRIMARY KEY(id)
 );
 
@@ -38,6 +39,14 @@ CREATE TABLE IF NOT EXISTS Manga (
 	length INT,
 	status INT NOT NULL,
 	cover varchar(255),
+	PRIMARY KEY(id)
+);
+
+CREATE TABLE IF NOT EXISTS Blog (
+	id INT NOT NULL AUTO_INCREMENT,
+	title VARCHAR(255) NOT NULL,
+	content VARCHAR(1024) NOT NULL,
+	releaseDate DATE NOT NULL,
 	PRIMARY KEY(id)
 );
 
@@ -97,7 +106,7 @@ INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, st
 VALUES ('My Home Hero', 'Tetsuo Tosu, an ordinary salaryman, discovers his daughter has been physically abused by her boyfriend. After accidentally killing him to protect her daughter, Tetsuo gets embroiled in the criminal world.', '2017-05-29', 7.93, 'Naoki Yamakawa', 'Drama', 22, 1, 'https://i.imgur.com/qJ5I48k.jpg');
 
 INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
-VALUES ('Mashle: Magic and Muscles', 'In a magic-dominated world, young and powerless Mash Burnedead is a threat to the gene pool and must be purged. He spends every day training his body to compete with magic itself.', '2020-01-27', 7.93, 'Hajime Kōmoto', 'Adventure', 22, 1, 'https://i.imgur.com/VMIG6l5.jpg');
+VALUES ('Mashle: Magic and Muscles', 'In a magic-dominated world, young and powerless Mash Burnedead is a threat to the gene pool and must be purged. He spends every day training his body to compete with magic itself.', '2020-01-27', 7.93, 'Hajime Komoto', 'Adventure', 22, 1, 'https://i.imgur.com/VMIG6l5.jpg');
 
 INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
 VALUES ('Welcome to Japan, Ms. Elf!', 'Kazuhiro Kitase enters a wondrous world within his dreams and goes on thrilling adventures. One day, he goes on an adventure with an elf girl he became friends with in his dream world.', '2017-05-29', 7.93, 'Makishima Suzuki', 'Adventure', 22, 1, 'https://i.imgur.com/ud01eEc.jpg');
@@ -107,3 +116,10 @@ VALUES ('Air Gear', 'Itsuki Minami is the toughest kid at Higashi Junior High Sc
 
 INSERT INTO Manga (name, synopsis, releaseDate, score, author, genre, length, status, cover)
 VALUES ('Shingetsutan Tsukihime', 'Shiki Toono awakens in a hospital to find the walls and people around him covered in black lines. Unable to recall his past memories, Shiki is told that he survived a fatal car accident. His attraction to the lines leads him to trace over an object, revealing his ability to destroy it. After realizing only he is able to see these lines, Shiki is given a pair of glasses to mask them before starting a new life with his relatives. Eight years later, the death of his father leads Shiki back to the Toono mansion. One day, leaving school due to anxiety, he passes by a mysterious woman. A sudden urge overtakes him and once again he uses his ability to trace the lines that cover her. Soon after he wakes up in the mansion questioning whether what had transpired was a dream or reality.', '2003-08-21', 8.18, 'Type-Moon (Story), Nasu, Kinoko (Story), Sasaki, Shonen (Story & Art)', 'Action, Horror, Romance, Supernatural', 74, 1, 'https://i.imgur.com/wTGHoBY.jpg');
+
+
+INSERT INTO Blog (title, content, releaseDate)
+VALUES ('New Website Launch', 'We are excited to announce the launch of our new website!', '2023-04-08');
+
+INSERT INTO Blog (title, content, releaseDate)
+VALUES ('Blog Testing', 'We are currently testing our new blog. Stay tuned for updates!', '2023-04-08');

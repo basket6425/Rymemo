@@ -8,5 +8,11 @@ $router->define([
   'anime' => 'MediaController@showAnime',
   'animes' => 'MediaController@showAnimes',
   'manga' => 'MediaController@showManga',
-  'mangas' => 'MediaController@showMangas'
+  'mangas' => 'MediaController@showMangas',
+  'blog' => 'BlogController',
+  'about' => 'BlogController@about',
+  'user' => 'LoginController@auth',
+  'login' => 'LoginController',
+  'logout' => 'LoginController@logout',
+  'profile' => 'LoginController@profile'
 ]);

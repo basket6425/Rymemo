@@ -22,7 +22,7 @@
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/mangas">Manga</a></li>
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/blog">Blog</a></li>
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/about">About</a></li>
-        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/user">My Profile</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/profile">My Profile</a></li>
       </ul>
     </nav>
     <hr>
