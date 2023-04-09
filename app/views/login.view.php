@@ -29,7 +29,7 @@
     <h2 class="release">Login</h2>
     <main>
         <?php
-            echo "<form action='user' method='post'>";
+            echo "<form class='form-login' action='user' method='post'>";
             echo "<label for='username'>Username:</label>";
             echo "<input type='text' id='username' name='username'><br>";
             echo "<label for='password'>Password:</label>";

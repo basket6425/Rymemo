@@ -10,12 +10,14 @@ class LoginController {
         //manual user insert
         $login = 'surox';
         $password = 'password';
+		$avatar = 'https://i.imgur.com/pP9e5Yh.jpg';
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
         $db = new PDO('mysql:host=localhost;dbname=rymemo', 'sami', 'admin');
-        $stmt = $db->prepare("INSERT INTO Users (login, password) VALUES (:login, :password)");
+        $stmt = $db->prepare("INSERT INTO Users (login, password, avatar) VALUES (:login, :password, :avatar)");
         $stmt->bindParam(':login', $login);
         $stmt->bindParam(':password', $hashed_password);
+		$stmt->bindParam(':avatar', $avatar);
         $stmt->execute();
 
 
