@@ -8,12 +8,12 @@ class LoginController {
 	public function index()
 	{
         //manual user insert
-        $login = 'surox';
-        $password = 'password';
+        $login = 'juju';
+        $password = 'juju';
 		$avatar = 'https://i.imgur.com/pP9e5Yh.jpg';
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-        $db = new PDO('mysql:host=localhost;dbname=rymemo', 'sami', 'admin');
+        $db = new PDO('mysql:host=localhost;dbname=rymemo', 'juju', 'juju');
         $stmt = $db->prepare("INSERT INTO Users (login, password, avatar) VALUES (:login, :password, :avatar)");
         $stmt->bindParam(':login', $login);
         $stmt->bindParam(':password', $hashed_password);
