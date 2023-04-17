@@ -2,15 +2,15 @@
   "ExpandedNodes": [
     "",
     "\\app",
-    "\\app\\controllers",
     "\\app\\views",
     "\\app\\views\\partials",
     "\\core",
     "\\core\\database",
     "\\doc",
     "\\helpers",
-    "\\public"
+    "\\public",
+    "\\public\\css"
   ],
-  "SelectedNode": "\\config.php",
+  "SelectedNode": "\\app\\views\\profile.view.php",
   "PreviewInSolutionExplorer": false
 }

@@ -21,15 +21,15 @@
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/mangas">Manga</a></li>
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/blog">Blog</a></li>
         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/about">About</a></li>
-        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/profile">My Profile</a></li>
+        <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/profile">My profile</a></li>
       </ul>
     </nav>
     <hr>
-    <div class="profil">
-        <div class="box1_profil"
+    <div class="profile">
+        <div class="box1_profile"> <!-- partie pour afficher l avatar et le nom d utilisateur-->
             <span>
             <?php 
-              $user = Users::fetchUser($_SESSION['login']);
+              $user = Users::fetchUser($_SESSION['login']); 
               echo "<img class =\"avatar\"src='" . $user->avatar . "' alt='Avatar'>";
               ?>
             </span>
@@ -39,45 +39,12 @@
               ?>
             </span>
         </div>
-        <div class="box2_profil">
-            <h2 class="release">Browse Animes</h2>
-            <?php foreach ($animes as $anime): ?>
-                <div class="card">
-                    <a class ="links" href="anime?id=<?php echo htmlspecialchars($anime->id); ?>">
-                        <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
-                        <h3>
-                            <?php
-                                $max_length = 20;
-                                $name = htmlspecialchars($anime->name);
-                                if (mb_strlen($name) > $max_length) {
-                                    $name = mb_strimwidth($name, 0, $max_length, '...');
-                                }
-                                echo $name;
-                            ?>
-                        </h3>
-                    </a>
-                </div>
-            <?php endforeach; ?>
+        <div class="box2_profile"> <!-- partie pour afficher la liste des animes-->
+            <h2 class="favAnimes">Favorites Animes</h2>
+            
         </div>
-        <div class="box3_profil">
-            <h2 class="release">Browse Mangas</h2>
-              <?php foreach ($animes as $anime): ?>
-                <div class="card">
-                    <a class ="links" href="anime?id=<?php echo htmlspecialchars($anime->id); ?>">
-                        <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
-                        <h3>
-                            <?php
-                                $max_length = 20;
-                                $name = htmlspecialchars($anime->name);
-                                if (mb_strlen($name) > $max_length) {
-                                    $name = mb_strimwidth($name, 0, $max_length, '...');
-                                }
-                                echo $name;
-                            ?>
-                        </h3>
-                    </a>
-                </div>
-            <?php endforeach; ?>
+        <div class="box3_profile"> <!-- partie pour afficher la liste des mangas-->
+            <h2 class="favAnimes">Favorites Mangas</h2>
         </div>
       </div>
     </div>

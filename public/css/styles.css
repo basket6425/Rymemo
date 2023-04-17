@@ -140,13 +140,13 @@ input[type="submit"]:hover {
   background-color: #45a049;
 }
 
-.profil {
+.profile {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 100px;
 }
 
-.box1_profil {
+.box1_profile {
     grid-column-start: 1;
     grid-column-end: 4;
     grid-row-start: 1;
@@ -155,13 +155,13 @@ input[type="submit"]:hover {
     position: relative;
 }
 
-.box2_profil {
+.box2_profile {
   grid-column-start: 1;
   grid-row-start: 3;
   grid-row-end: 5;
 }
 
-.box3_profil {
+.box3_profile {
     grid-column-start: 2;
     grid-row-start: 3;
     grid-row-end: 5;
