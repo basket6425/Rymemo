@@ -82,7 +82,8 @@ CREATE TABLE IF NOT EXISTS MangaList (
 	UNIQUE (manga_id, owner_id)
 );
 
-
+INSERT INTO Users (id, login, password, avatar)
+VALUES (1, 'admin', '$2y$10$Wzqae9zoORCjkcdjb.USYuvdZFJtOvEtC5p2.1tLOeuCTxuEakpHK', 'https://i.imgur.com/zpVuSXh.jpg');
 
 INSERT INTO Anime (name, synopsis, releaseDate, user_score, studio, genre, length, status, cover)
 VALUES ('Attack on Titan', 'After his hometown is destroyed and his mother is killed, young Eren Yeager vows to cleanse the earth of the giant humanoid Titans that have brought humanity to the brink of extinction.', '2013-04-07', 9.0, 'Wit Studio', 'Action', 25, 1, 'https://i.imgur.com/BkynEXy.jpg');
