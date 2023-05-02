@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS AnimeList (
 	user_score DOUBLE NOT NULL,
 	status VARCHAR(3) NOT NULL, -- AWA : Anime Watching
 	owner_id INT NOT NULL,
+	isFavourite BOOLEAN DEFAULT false,
 	FOREIGN KEY (anime_id) 
 	REFERENCES Anime(id)
 		ON UPDATE CASCADE
@@ -71,6 +72,7 @@ CREATE TABLE IF NOT EXISTS MangaList (
 	user_score DOUBLE NOT NULL,
 	status VARCHAR(3) NOT NULL, -- MRE : Manga Reading
 	owner_id INT NOT NULL,
+	isFavourite BOOLEAN DEFAULT false,
 	FOREIGN KEY (manga_id) 
 	REFERENCES Manga(id)
 		ON UPDATE CASCADE

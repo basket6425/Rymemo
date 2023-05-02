@@ -1,6 +1,8 @@
 <?php
 
 require_once "app/models/Users.php";
+require_once "app/models/Anime.php";
+require_once "app/models/Manga.php";
 
 
 class LoginController {
@@ -54,9 +56,13 @@ class LoginController {
     public function profile()
     {
         $user = Users::fetchUser($_SESSION['login']);
+		$animes = Anime::fetchUserId($user->id);
+		//var_dump($animes);
         if ($user)
         {
-            return Helper::view("profile");
+            return Helper::view("profile", [ 
+				'animes'  => $animes
+			]);
         }
         else {
             Helper::session('error', 'Please login first.');
