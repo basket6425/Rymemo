@@ -41,4 +41,9 @@ class Helper
     {
        $_SESSION[$type] = $text;
     }
+
+    public static function url($url)
+    {
+        return "/" . App::get('config')['install_prefix'] . "/" . $url;
+    }
 }
