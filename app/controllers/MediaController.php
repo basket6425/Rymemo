@@ -31,7 +31,7 @@ class MediaController
 
         if(isset($_SESSION['login']) && !empty($_SESSION['login']))
         {
-            $user = Users::fetchUser($_SESSION['login']);
+            $user = Users::fetchWhere($_SESSION['login'], 'login');
 
             return Helper::view("anime",[
                 'anime' => $anime,
@@ -58,7 +58,7 @@ class MediaController
 
         if(isset($_SESSION['login']) && !empty($_SESSION['login']))
         {
-            $user = Users::fetchUser($_SESSION['login']);
+            $user = Users::fetchWhere($_SESSION['login'], 'login');
 
             return Helper::view("manga",[
                 'manga' => $manga,
@@ -108,6 +108,13 @@ class MediaController
         $owner_id = $_POST['owner_id'];
         // Connect to the database
         //Helper::dd('id :' . $owner_id);
+
+        $anime_id = (int) $anime_id;
+
+        if (!is_int($anime_id)) {
+            Helper::session('error', 'invalid anime id.');
+        }
+
         if(isset($_SESSION['login']) && !empty($_SESSION['login']))
         {
             $db = App::get('dbh');
@@ -122,12 +129,12 @@ class MediaController
         
             // Execute
             if ($stmt->execute()) {
-                Helper::session('message', 'Success');
+                Helper::redirect('index');
             } else {
                 Helper::session('error', $stmt->error);
             }
             $anime = Anime::fetchId($_GET['id']);
-            $user = Users::fetchUser($_SESSION['login']);
+            $user = Users::fetchWhere($_SESSION['login'], 'login');
             return Helper::view("anime",[
                 'anime' => $anime,
                 'user' => $user,
@@ -152,7 +159,14 @@ class MediaController
         $status = $_POST['status'];
         $owner_id = $_POST['owner_id'];
         // Connect to the database
-        //Helper::dd('id :' . $owner_id);
+        //Helper::dd('id :' . $manga_id);
+
+        $manga_id = (int) $manga_id;
+
+        if (!is_int($manga_id)) {
+            Helper::session('error', 'invalid manga id.');
+        }
+
         if(isset($_SESSION['login']) && !empty($_SESSION['login']))
         {
             $db = App::get('dbh');
@@ -167,12 +181,12 @@ class MediaController
         
             // Execute
             if ($stmt->execute()) {
-                Helper::session('message', 'Success');
+                Helper::redirect('index');
             } else {
                 Helper::session('error', $stmt->error);
             }
             $manga = Manga::fetchId($_GET['id']);
-            $user = Users::fetchUser($_SESSION['login']);
+            $user = Users::fetchWhere($_SESSION['login'], 'login');
             return Helper::view("manga",[
                 'manga' => $manga,
                 'user' => $user,

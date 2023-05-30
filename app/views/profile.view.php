@@ -8,7 +8,7 @@
     <div class="box1_profile">
         <span>
         <?php 
-            $user = Users::fetchUser($_SESSION['login']); 
+            $user = Users::fetchWhere($_SESSION['login'], 'login'); 
             echo "<img class =\"avatar\"src='" . $user->avatar . "' alt='Avatar'>";
         ?>
         </span>
@@ -23,12 +23,12 @@
         <?php var_dump($animes) ?>
         <?php foreach ($animes as $anime): ?>
             <div class="card">
-                <a class ="links" href="anime?id=<?php echo htmlspecialchars($anime->id); ?>">
-                    <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
+                <a class ="links" href="anime?id=<?php echo htmlentities($anime->id); ?>">
+                    <img src="<?php echo htmlentities($anime->cover); ?>" alt="<?php echo htmlentities($anime->name); ?>">
                     <h3>
                         <?php
                             $max_length = 20;
-                            $name = htmlspecialchars($anime->name);
+                            $name = htmlentities($anime->name);
                             if (mb_strlen($name) > $max_length) {
                                 $name = mb_strimwidth($name, 0, $max_length, '...');
                             }

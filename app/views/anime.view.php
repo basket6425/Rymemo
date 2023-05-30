@@ -4,13 +4,13 @@
 ?>
 <html>
     <hr>
-    <h1 class="release"><?php echo htmlspecialchars($anime->name); ?></h1>
+    <h1 class="release"><?php echo htmlentities($anime->name); ?></h1>
 <div class="main-body">
     <div class="left">
         <div class ="card">
-            <img src="<?php echo htmlspecialchars($anime->cover); ?>" alt="<?php echo htmlspecialchars($anime->name); ?>">
+            <img src="<?php echo htmlentities($anime->cover); ?>" alt="<?php echo htmlentities($anime->name); ?>">
         </div>
-        <form action="add_anime?id=<?php echo htmlspecialchars($anime->id); ?>" method="post">
+        <form action="add_anime?id=<?php echo urlencode($anime->id); ?>" method="post">
             <input type="hidden" id ="anime_id" name="anime_id" value="<?php echo $anime->id; ?>">
             <input type="hidden" name="owner_id" value="<?php echo $user->id ?>">
             <select name="status" class="combobox">
@@ -29,12 +29,12 @@
           </form>
     </div>
     <div class="right">
-        <p class="synopsis"><?php echo htmlspecialchars($anime->synopsis); ?></p>
-        <p>Release Date: <?php echo htmlspecialchars($anime->releaseDate); ?></p>
-        <p>User Score: <?php echo htmlspecialchars($anime->user_score); ?></p>
-        <p>Studio: <?php echo htmlspecialchars($anime->studio); ?></p>
-        <p>Genre: <?php echo htmlspecialchars($anime->genre); ?></p>
-        <p>Length: <?php echo htmlspecialchars($anime->length); ?> episodes</p>
+        <p class="synopsis"><?php echo htmlentities($anime->synopsis); ?></p>
+        <p>Release Date: <?php echo htmlentities($anime->releaseDate); ?></p>
+        <p>User Score: <?php echo htmlentities($anime->user_score); ?></p>
+        <p>Studio: <?php echo htmlentities($anime->studio); ?></p>
+        <p>Genre: <?php echo htmlentities($anime->genre); ?></p>
+        <p>Length: <?php echo htmlentities($anime->length); ?> episodes</p>
     </div>
 </div>
     </div> 

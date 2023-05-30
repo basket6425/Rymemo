@@ -16,7 +16,8 @@ class LoginController {
 	{
         if (isset($_POST['username']) && isset($_POST['password'])) 
 		{
-			$user = Users::fetchUser($_POST['username']);
+			$user = Users::fetchWhere($_POST['username'], 'login');
+			
 
 			if ($user) 
 			{
@@ -55,7 +56,7 @@ class LoginController {
 
     public function profile()
     {
-        $user = Users::fetchUser($_SESSION['login']);
+        $user = Users::fetchWhere($_SESSION['login'], 'login');
 		$animes = Anime::fetchUserId($user->id);
 		//var_dump($animes);
         if ($user)
