@@ -58,11 +58,13 @@ class LoginController {
     {
         $user = Users::fetchWhere($_SESSION['login'], 'login');
 		$animes = Anime::fetchUserId($user->id);
+		$mangas = Manga::fetchUserId($user->id);
 		//var_dump($animes);
         if ($user)
         {
             return Helper::view("profile", [ 
-				'animes'  => $animes
+				'animes'  => $animes,
+				'mangas' => $mangas
 			]);
         }
         else {
