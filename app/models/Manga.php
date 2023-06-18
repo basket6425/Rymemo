@@ -30,4 +30,16 @@ class Manga extends Model {
         $statement->execute([$id]);
         return $statement->fetch();
     }
+
+    public static function hasManga($userid, $mangaid)
+    {
+        $dbh = App::get('dbh');
+
+        $statement = $dbh->prepare("SELECT COUNT(*) FROM MangaList WHERE manga_id = ? AND owner_id = ?");
+        $statement->execute([$mangaid, $userid]);
+
+        $count = $statement->fetchColumn();
+
+        return $count > 0;
+    }
 }
