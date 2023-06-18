@@ -1,9 +1,12 @@
 <?php
     $title = "Home";
     require('partials/header.php')
+    
 ?>
 <html>
   <head>
+  <script src="../public/js/ajax.js"></script>
+  <body onload="update('notification');">
     <hr>
     <h2 class="release">New Anime Releases</h2>
     <main>
@@ -51,6 +54,27 @@
         <?php $counter++; ?>
     <?php endforeach; ?>
     </div> 
+    <div id="notification"></div>
+    
+    <script>
+        function handleNotification(response) {
+            var notificationDiv = document.getElementById('notification');
+            if (response.success) {
+                notificationDiv.innerText = response.message;
+            } else {
+                notificationDiv.innerText = 'Error: ' + response.message;
+            }
+        }
+
+        // Function to periodically check for new notifications
+        function checkNotification() {
+            ajaxRequest('GET', '/get_notification', handleNotification);
+            setTimeout(checkNotification, 500); // Check every 1s
+        }
+
+        // Start checking for notifications
+        checkNotification();
+    </script>
   </body>
 </html>
 <?php

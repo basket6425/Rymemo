@@ -46,4 +46,12 @@ class Helper
     {
         return "/" . App::get('config')['install_prefix'] . "/" . $url;
     }
+
+    public static function jsonResponse($data)
+{
+    header('Content-Type: application/json');
+    return json_encode($data);
+}
+
+
 }

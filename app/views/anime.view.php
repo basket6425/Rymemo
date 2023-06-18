@@ -36,13 +36,14 @@
                         <button type="submit" class="add-button">Add</button>
                     <?php endif; ?>
                 </form>
-                <form action="delete_anime?id=<?php echo urlencode($anime->id); ?>" method="post">
-                    <?php if ($hasAnime): ?>
-                                <input type="hidden" name="anime_id" value="<?php echo $anime->id; ?>">
-                                <input type="hidden" name="owner_id" value="<?php echo $user->id ?>">
-                                <button type="submit" class="delete-button">Delete</button>
-                    <?php endif; ?>                     
-                </form>
+                <script src="../public/js/ajax.js"></script>
+                <form>
+                <?php if ($hasAnime): ?>
+                    <input type="hidden" name="anime_id" value="<?php echo $anime->id; ?>">
+                    <input type="hidden" name="owner_id" value="<?php echo $user->id ?>">
+                    <button type="button" class="delete-button" onclick="deleteAnime(<?php echo $anime->id; ?>)">Delete</button>
+                <?php endif; ?>                     
+            </form>
             </div>
         </div>
         <div class="right">
@@ -54,6 +55,7 @@
             <p>Length: <?php echo htmlentities($anime->length); ?> episodes</p>
         </div>
     </div>
+
 </body>
 </html>
 <?php

@@ -9,6 +9,7 @@ $router->define([
   'delete_anime' => 'MediaController@deleteAnimeFromList',
   'add_manga' => 'MediaController@addMangaToList',
   'delete_manga' => 'MediaController@deleteMangaFromList',
+  'get_notification' => 'MediaController@getNotification',
   'anime' => 'MediaController@showAnime',
   'animes' => 'MediaController@showAnimes',
   'manga' => 'MediaController@showManga',
