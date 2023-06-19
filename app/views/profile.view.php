@@ -28,7 +28,7 @@
     
         
     <div class="box2_profile">
-        <h2 class="favAnimes">Favorites Animes</h2>
+        <h2 class="favAnimes">Anime List</h2>
         <?php if (!empty($animes)): ?>
             <?php $anime = $animes; ?>
             <div class="card favorite-cover">
@@ -47,12 +47,12 @@
                 </a>
             </div>
         <?php else: ?>
-            <p>No favorite manga found.</p>
+            <p>No anime found.</p>
         <?php endif; ?>
     </div>
 
     <div class="box3_profile">
-        <h2 class="favAnimes">Favorites Mangas</h2>
+        <h2 class="favAnimes">Manga List</h2>
         <?php if (!empty($mangas)): ?>
             <?php $manga = $mangas; ?>
             <div class="card favorite-cover">
@@ -71,7 +71,7 @@
                 </a>
             </div>
         <?php else: ?>
-            <p>No favorite manga found.</p>
+            <p>No manga found.</p>
         <?php endif; ?>
     </div>
 

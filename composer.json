@@ -1,0 +1,6 @@
+{
+    "name": "sami_nouidri/rymemo",
+    "require": {
+        "phpunit/phpunit": "^9.6"
+    }
+}
