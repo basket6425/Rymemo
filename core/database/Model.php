@@ -35,6 +35,17 @@ class Model
         return $statement->fetch();
     }
 
+    public static function fetchWhere($value, $column)
+    {
+        $dbh = App::get('dbh');
+
+        // prepared statement with positionnal parameters
+        $statement = $dbh->prepare("SELECT * FROM " . strtolower(get_called_class()) . " WHERE " . $column . "=?");
+        $statement->setFetchMode(PDO::FETCH_CLASS, get_called_class());
+        $statement->execute([$value]);
+        return $statement->fetch();
+    }
+
     public static function placeholders($keys) {
        return array_map(function ($k) {
                            return ":" . $k;

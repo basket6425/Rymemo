@@ -30,4 +30,17 @@ class Anime extends Model {
         $statement->execute([$id]);
         return $statement->fetch();
     }
+
+    public static function hasAnime($userid, $animeid)
+    {
+        $dbh = App::get('dbh');
+
+        $statement = $dbh->prepare("SELECT COUNT(*) FROM AnimeList WHERE anime_id = ? AND owner_id = ?");
+        $statement->execute([$animeid, $userid]);
+
+        $count = $statement->fetchColumn();
+
+        return $count > 0;
+    }
+
 }

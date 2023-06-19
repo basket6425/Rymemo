@@ -32,8 +32,15 @@ class Helper
 
     public static function redirect($path)
     {
-        $path = App::get('config')['install_prefix'] . '/' . $path;
-        header("Location: /{$path}");
+        $prefix = App::get('config')['install_prefix'];
+        if ($prefix && $prefix != '')
+        {
+            $path = $prefix . '/' . $path;
+            header("Location: /{$path}");
+        }
+        else{
+            header("Location: /{$path}");
+        }
         exit();
     }
 
@@ -41,4 +48,26 @@ class Helper
     {
        $_SESSION[$type] = $text;
     }
+
+    public static function url($url)
+    {
+        $prefix = App::get('config')['install_prefix'];
+        if($prefix && $prefix != '')
+        {
+            return "/" . $prefix . "/" . $url;
+        }
+        else {
+            return $url;
+        }
+        
+    }
+
+    public static function jsonResponse($data)
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($data);
+        exit();
+    }
+
+
 }

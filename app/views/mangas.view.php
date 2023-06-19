@@ -8,14 +8,14 @@
     <main>
     <?php foreach ($mangas as $mangas): ?>
         <div class="card">
-            <a class ="links" href="manga?id=<?php echo htmlspecialchars($mangas->id); ?>">
-                <img src="<?php echo htmlspecialchars($mangas->cover); ?>" alt="<?php echo htmlspecialchars($mangas->name); ?>">
+            <a class ="links" href="manga?id=<?php echo htmlentities($mangas->id); ?>">
+                <img src="<?php echo htmlentities($mangas->cover); ?>" alt="<?php echo htmlentities($mangas->name); ?>">
                 <h3>
                     <?php
                         $max_length = 20;
-                        $name = htmlspecialchars($mangas->name);
+                        $name = htmlentities($mangas->name);
                         if (mb_strlen($name) > $max_length) {
-                            $name = mb_strimwidth($name, 0, $max_length, '...');
+                            $name = mb_strimwidth($name, 0, $max_length, "...");
                         }
                         echo $name;
                     ?>

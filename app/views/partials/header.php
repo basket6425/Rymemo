@@ -28,11 +28,11 @@
    
       <nav class="navbar">
          <ul>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/index">Home</a></li>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/animes">Anime</a></li>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/mangas">Manga</a></li>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/blog">Blog</a></li>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/about">About</a></li>
-         <li><a class ="links" href="/<?php echo App::get('config')['install_prefix']?>/profile">My Profile</a></li>
+         <li><a class ="links" href="<?= Helper::url('index') ?>">Home</a></li>
+         <li><a class ="links" href="<?= Helper::url('animes') ?>">Anime</a></li>
+         <li><a class ="links" href="<?= Helper::url('mangas') ?>">Manga</a></li>
+         <li><a class ="links" href="<?= Helper::url('blog') ?>">Blog</a></li>
+         <li><a class ="links" href="<?= Helper::url('about') ?>">About</a></li>
+         <li><a class ="links" href="<?= Helper::url('profile') ?>">My Profile</a></li>
          </ul>
       </nav>
