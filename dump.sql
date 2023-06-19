@@ -4,7 +4,6 @@ DROP TABLE IF EXISTS Users;
 DROP TABLE IF EXISTS Blog;
 DROP TABLE IF EXISTS Anime;
 DROP TABLE IF EXISTS Manga;
-DROP TABLE IF EXISTS Notifications;
 
 
 CREATE TABLE IF NOT EXISTS Users (
@@ -84,15 +83,6 @@ CREATE TABLE IF NOT EXISTS MangaList (
 		ON DELETE RESTRICT,
 	UNIQUE (manga_id, owner_id)
 );
-
-CREATE TABLE IF NOT EXISTS Notifications (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  user_id INT NOT NULL,
-  message VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
 
 INSERT INTO Users (id, login, password, avatar)
 VALUES (1, 'admin', '$2y$10$Wzqae9zoORCjkcdjb.USYuvdZFJtOvEtC5p2.1tLOeuCTxuEakpHK', 'https://i.imgur.com/zpVuSXh.jpg');

@@ -250,6 +250,7 @@ class MediaController
 
         $anime_id = (int)$anime_id;
         $hasAnime = Anime::hasAnime($owner_id, $anime_id);
+        $success = false;
 
         if (isset($_SESSION['login']) && !empty($_SESSION['login'])) {
             if ($hasAnime) {
@@ -259,8 +260,8 @@ class MediaController
                 $stmt->bindParam(2, $owner_id);
                 if ($stmt->execute()) {
                     $_SESSION['notification'] = 'The anime has been deleted from your list.';
-                    $data = json_decode(file_get_contents('php://input'), true);
-                    $animeId = $data['animeId'];
+                    $success = true;
+                    Helper::redirect('index');
                 } else {
                     Helper::session('error', $stmt->error);
                 }
@@ -268,8 +269,13 @@ class MediaController
                 Helper::session('error', 'Anime does not exist in the list.');
             }
         }
-        http_response_code(200);
-        Helper::redirect('get_notification');
+        if ($success) {
+            http_response_code(200);
+        }
+        else {
+            http_response_code(400);
+        }
+        //Helper::jsonResponse(['success' => $success]);
     }
 
 // Example endpoint to retrieve the notification message
@@ -280,9 +286,7 @@ class MediaController
             unset($_SESSION['notification']); // Clear the notification from the session
             Helper::jsonResponse(['success' => true, 'message' => $message]);
             Helper::redirect('index');
-        } else {
-            Helper::jsonResponse(['success' => false, 'message' => 'No notification found']);
-        }
+        } 
     }
 
 

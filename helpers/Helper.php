@@ -48,10 +48,11 @@ class Helper
     }
 
     public static function jsonResponse($data)
-{
-    header('Content-Type: application/json');
-    return json_encode($data);
-}
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($data);
+        exit();
+    }
 
 
 }

@@ -28,21 +28,25 @@ async function fetchData() {
     }
 }
 
-function deleteAnime(animeId) {
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'delete_anime', true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState === XMLHttpRequest.DONE) {
-            if (xhr.status === 200) {
-                // Redirect to the notification endpoint
-                window.location.href = 'get_notification';
-            } else {
-                console.log('Delete request failed');
-            }
-        }
+function deleteAnime(animeId, ownerId) {
+    send("delete_anime", "?id=" + animeId + "&owner_id=" + ownerId);
+}
+
+function send(url, body) {
+
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("POST", "/" + url, true);
+    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    xhr.send(body);
+
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        // Redirect to the notification endpoint
+        window.location.href = 'get_notification';
+      } else {
+        console.log('Delete request failed');
+      }
     };
-    var data = JSON.stringify({ anime_id: animeId, owner_id: <?php echo $user_id; ?> });
-    xhr.send(data);
 }
 
