@@ -1,0 +1,98 @@
+@startuml
+
+class Model {
+    +__get($attribute)
+    +__set($attribute)
+    +createTable()
+}
+
+class User extends Model {
+    - id 
+    # login 
+    # password 
+    # avatar 
+}
+
+class Anime extends Model {
+    - id 
+    # name 
+    # synposis 
+    # releaseDate 
+    # user_score 
+    # studio 
+    # genre 
+    # length 
+    # status 
+    # cover 
+    +createTable()
+    +fetchUserId($id)
+    +hasAnime($userid, $animeid)
+}
+
+class Manga extends Model {
+    - id 
+    # name 
+    # synposis 
+    # releaseDate 
+    # user_score 
+    # author 
+    # genre 
+    # length 
+    # status 
+    # cover 
+    +createTable()
+    +fetchUserId($id)
+    +hasManga($userid, $mangaid)
+}
+
+class Blog extends Model {
+    -id
+    # title
+    # content
+    # releaseDate
+}
+
+
+class LoginController {
+    + index() 
+    + auth()
+    + logout() 
+    + profile() 
+}
+
+class IndexController {
+    + index()
+}
+
+class MediaController {
+    + index() 
+    + showAnime()
+    + showManga() 
+    + showAnimes() 
+    + showMangas()
+    + addAnimeToList()
+    + addMangaToList()
+    + deleteMangaFromList()
+    + deleteAnimeFromList()
+    + getNotification()
+}
+
+class BlogController {
+    + index()
+    + about()
+}
+
+User *-- LoginController : require once
+
+Anime *-- IndexController : require once
+Manga *-- IndexController : require once
+
+Anime *-- MediaController : require once
+Manga *-- MediaController : require once
+User *-- MediaController : require once
+
+Blog *-- BlogController : require once
+
+
+
+@enduml
